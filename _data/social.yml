@@ -1,0 +1,21 @@
+# Public profiles. `icon` maps to a symbol in _includes/icons.html.
+- name: GitHub
+  handle: 0xGh4zy
+  url: https://github.com/0xGh4zy
+  icon: github
+  rel: me
+- name: LinkedIn
+  handle: youssef-wael-mohamed
+  url: https://www.linkedin.com/in/youssef-wael-mohamed
+  icon: linkedin
+  rel: me
+- name: Medium
+  handle: 0xgh4zy
+  url: https://0xgh4zy.medium.com/
+  icon: medium
+  rel: me
+- name: Discord
+  handle: 0xgh4zy
+  url: https://discord.com/users/765166818167226368
+  icon: discord
+  copy: 0xgh4zy

@@ -1,0 +1,7 @@
+{%- assign f = include.f -%}
+<li class="finding-card" lang="{{ f.lang | default: site.lang }}">
+  {% capture sk %}status.{{ f.status }}{% endcapture %}<span class="stamp s-{{ f.status }}">{% include t.html k=sk %}</span>
+  <h3 dir="auto"><a href="{{ f.url | relative_url }}">{{ f.title }}</a></h3>
+  {%- if f.description %}<p dir="auto" class="muted">{{ f.description }}</p>{% endif %}
+  <p class="meta">{% if f.cve %}{{ f.cve }} · {% endif %}{% if f.vendor %}{{ f.vendor }} · {% endif %}{{ f.date | date: "%Y-%m-%d" }}</p>
+</li>

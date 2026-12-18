@@ -1,0 +1,25 @@
+---
+layout: default
+title: 404 — Not found
+permalink: /404.html
+body_class: e404-page
+sitemap: false
+noindex: true
+---
+<div class="wrap e404">
+  <p class="code" aria-hidden="true">4<span class="zero">0</span>4</p>
+  <h1 class="page-head" style="padding:0"><span style="font-family:var(--f-display);font-size:var(--fs-3);font-weight:400;line-height:1.1">{% include t.html k="e404.title" %}</span></h1>
+  <figure class="code-block code-http-response resp" dir="ltr" data-lang="http">
+    <figcaption class="code-head"><span class="code-lang">http · response</span></figcaption>
+    <pre tabindex="0"><code><span class="kd">HTTP/1.1</span> <span class="m">404</span> <span class="nc">Not Found</span>
+<span class="na">Server</span>: hideout
+<span class="na">X-Hint</span>: try the search, or roll the dice
+<span class="na">Content-Length</span>: 0</code></pre>
+  </figure>
+  <p class="lede">{% include t.html k="e404.body" %}</p>
+  <p class="chips">
+    <a class="btn solid" href="{{ '/' | relative_url }}">{% include t.html k="nav.home" %}</a>
+    <button class="btn" type="button" data-open="search"><svg aria-hidden="true"><use href="#i-search"/></svg>{% include t.html k="ui.search" %}</button>
+    <a class="btn ghost" href="{{ '/random/' | relative_url }}"><svg aria-hidden="true"><use href="#i-dice"/></svg>{% include t.html k="nav.random" %}</a>
+  </p>
+</div>

@@ -1,0 +1,26 @@
+# Changes to the website itself, newest first.
+- version: "2.1"
+  date: 2026-12-17
+  title: Black and white
+  changes:
+    - Monochrome palette — black, off-white and grays; meaning carried by weight and line, not colour.
+    - Removed the decorative glyphs and the seal; new ink-square mark with a blinking cursor.
+    - Far fewer badges — categories, tags and languages are plain text now.
+    - Interface is English-only; each article still keeps its own language and direction.
+    - The footer bug now actually walks — strolls, pauses, looks around, turns back.
+- version: "2.0"
+  date: 2026-12-17
+  title: The Researcher's Hideout
+  changes:
+    - Replaced the Chirpy theme with a hand-built design (ink, paper, screentone).
+    - Per-article language and direction (Arabic articles render right-to-left).
+    - Bidi-safe rendering for mixed Arabic/English technical writing; code, payloads and URLs stay LTR.
+    - Search across Arabic and English (titles, descriptions, content, tags, categories).
+    - New rooms — Discoveries, CTF & Labs, Now, Journal, Knowledge Garden, Timeline, Reading list, Resources, Blogroll, Guestbook, Changelog.
+    - Copy buttons, HTTP request/response formatting, reading progress, table of contents.
+    - All existing article URLs, tag and category pages kept as they were.
+- version: "1.0"
+  date: 2026-05-10
+  title: First light
+  changes:
+    - Blog launched on GitHub Pages using the Chirpy Jekyll theme.

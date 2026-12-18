@@ -1,0 +1,43 @@
+// ───────────────────────────── Rouge syntax theme — grayscale
+// Structure through weight, tone and italics rather than colour.
+
+.highlight {
+  color: var(--fg-2);
+  --k: var(--fg);     // keyword — full ink, bold
+  --s: #a9a9a3;       // string — mid gray
+  --n: var(--fg);     // number / constant
+  --c: #6b6b66;       // comment — dim, italic
+  --f: var(--fg);     // function / name
+  --a: #cfcfca;       // attribute / tag
+  --o: #8f8f89;       // operator / punctuation
+  --e: var(--fg);     // error / deleted
+  [data-theme="light"] & { --s: #55554f; --c: #8a8a84; --a: #2a2a27; --o: #6a6a64; }
+
+  .c, .ch, .cd, .cm, .cpf, .c1, .cs { color: var(--c); font-style: italic; }
+  .cp { color: var(--k); }
+  .k, .kc, .kd, .kn, .kp, .kr, .kv, .ow { color: var(--k); font-weight: 600; }
+  .kt { color: var(--a); }
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss { color: var(--s); }
+  .m, .mb, .mf, .mh, .mi, .il, .mo, .mx { color: var(--n); }
+  .na, .nt, .nb, .bp { color: var(--a); }
+  .nc, .nf, .fm, .nn, .ne, .nl { color: var(--f); font-weight: 500; }
+  .no, .nv, .vc, .vg, .vi, .vm, .nd { color: var(--n); }
+  .o, .p, .pi { color: var(--o); }
+  .err, .gr, .gd { color: var(--e); text-decoration: line-through; }
+  .gi { color: var(--s); }
+  .gh, .gu { color: var(--a); font-weight: 600; }
+  .gp { color: var(--muted); user-select: none; } // shell prompt
+  .go { color: var(--fg-2); } // shell output
+  .ge { font-style: italic; }
+  .gs { font-weight: 600; }
+}
+
+// HTTP lexer specifics: method, path, header names, status
+.code-block[data-lang="http"] .highlight {
+  .nf { color: var(--k); font-weight: 600; } // method
+  .nn { color: var(--f); }                   // path
+  .kd { color: var(--muted); }               // HTTP/1.1
+  .m, .mi { color: var(--n); font-weight: 600; } // status code
+  .nc { color: var(--s); }                   // reason
+  .na, .nt { color: var(--a); }              // header name
+}

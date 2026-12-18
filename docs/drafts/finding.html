@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{%- assign plang = page.lang | default: site.lang -%}
+<div class="wrap">
+  <article class="post" lang="{{ plang }}" dir="{% if plang == 'ar' %}rtl{% else %}ltr{% endif %}">
+    <header class="post-head">
+      <div class="crumbs" dir="ltr">
+        <a href="{{ '/discoveries/' | relative_url }}">{% include t.html k="nav.discoveries" %}</a>
+        <span aria-hidden="true">/</span>
+        {% capture sk %}status.{{ page.status }}{% endcapture %}<span class="stamp s-{{ page.status }}">{% include t.html k=sk %}</span>
+        {%- if page.cve %}<span class="chip">{{ page.cve }}</span>{% endif %}
+        {%- if page.advisory_id %}<span class="chip">{{ page.advisory_id }}</span>{% endif %}
+      </div>
+      <h1 dir="auto">{{ page.title }}</h1>
+      {%- if page.description %}<p class="dek" dir="auto">{{ page.description }}</p>{% endif %}
+      <dl class="post-meta" dir="ltr">
+        {%- if page.vendor %}<div><dt>Vendor</dt> <dd>{{ page.vendor }}</dd></div>{% endif %}
+        {%- if page.product %}<div><dt>Product</dt> <dd>{{ page.product }}</dd></div>{% endif %}
+        {%- if page.severity %}<div><dt>Severity</dt> <dd>{{ page.severity }}</dd></div>{% endif %}
+        {%- if page.cwe %}<div><dt>CWE</dt> <dd>{{ page.cwe }}</dd></div>{% endif %}
+        {%- if page.date %}<div><dt>{% include t.html k="post.published" %}</dt> <dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time></dd></div>{% endif %}
+      </dl>
+      {%- if page.references.size > 0 %}
+      <ul class="social">{% for r in page.references %}<li><a href="{{ r.url }}" rel="noopener" class="ext">{{ r.name }}</a></li>{% endfor %}</ul>
+      {%- endif %}
+    </header>
+    <div class="prose">
+{{ content }}
+    </div>
+  </article>
+</div>

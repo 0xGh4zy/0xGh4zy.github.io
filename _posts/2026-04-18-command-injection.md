@@ -3,6 +3,7 @@ title: "OS Command Injection Skills Assessment (Arabic)"
 date: 2026-05-03 00:00:00 +0200
 categories: [HTB , Web Penetration Tester Path]
 tags: [os-injection, HTB,CWES , Arabic]
+lang: ar
 description: "Exploiting OS command injection in a file manager application by bypassing blacklisted operators, commands, spaces, and slashes via environment variables."
 image:
   path: /assets/img/posts/file-manager/cover.png   

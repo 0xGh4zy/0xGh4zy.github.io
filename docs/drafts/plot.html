@@ -1,0 +1,7 @@
+{%- assign n = include.n -%}{%- assign st = n.stage | default: "seedling" -%}
+<li class="plot" data-stage="{{ st }}" lang="{{ n.lang | default: site.lang }}">
+  {% capture sk %}garden.{{ st }}{% endcapture %}<span class="stage" data-stage="{{ st }}">{% include t.html k=sk %}</span>
+  <h3 dir="auto"><a href="{{ n.url | relative_url }}">{{ n.title }}</a></h3>
+  {%- if n.description %}<p dir="auto">{{ n.description }}</p>{% endif %}
+  <p class="meta">{% for t in n.tags %}<span>#{{ t }}</span>{% endfor %}</p>
+</li>

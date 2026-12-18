@@ -1,0 +1,20 @@
+---
+title: Knowledge Garden
+permalink: /garden/
+eyebrow: "/garden · notes, not articles"
+lede: Interlinked learning notes that grow over time. Unlike the research section, nothing here is finished — notes start as seedlings and get tended as I learn more.
+description: 0xGh4zy's knowledge garden — interconnected security learning notes linked to writeups and concepts.
+---
+<p class="chips" style="margin-bottom:2rem">
+  <span class="stage" data-stage="seedling">{% include t.html k="garden.seedling" %}</span> <span class="muted">— rough, just planted</span> &nbsp;
+  <span class="stage" data-stage="budding">{% include t.html k="garden.budding" %}</span> <span class="muted">— taking shape</span> &nbsp;
+  <span class="stage" data-stage="evergreen">{% include t.html k="garden.evergreen" %}</span> <span class="muted">— stable, reliable</span>
+</p>
+{%- assign notes = site.notes | sort: "title" -%}
+{%- if notes.size > 0 %}
+<ul class="garden-map">
+  {%- for n in notes %}{% include plot.html n=n %}{% endfor %}
+</ul>
+{%- else %}
+<p class="empty">{% include t.html k="ui.empty" %}</p>
+{%- endif %}

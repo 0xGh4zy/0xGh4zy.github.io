@@ -1,0 +1,104 @@
+// ───────────────────────────── Layout primitives
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+.wrap-narrow { max-width: 880px; }
+
+main { flex: 1; }
+
+.mono { font-family: var(--f-mono); }
+.muted { color: var(--muted); }
+
+// Section header styled like a manga chapter heading
+.chapter {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: var(--s-4);
+  margin-block-end: var(--s-6);
+  .ch-no {
+    font-family: var(--f-mono);
+    font-size: var(--fs--1);
+    color: var(--muted);
+    letter-spacing: .08em;
+    padding-block-end: .55em;
+  }
+  h2 {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: var(--fs-3);
+    line-height: 1;
+    letter-spacing: -.01em;
+    position: relative;
+    padding-block-end: .2em;
+    &::after { // ink rule that runs to the end
+      content: "";
+      position: absolute;
+      inset-inline-start: calc(100% + var(--s-4));
+      bottom: .55em;
+      width: 100vw;
+      height: 1px;
+      background: var(--line-2);
+    }
+  }
+  overflow: hidden;
+}
+
+.section { padding-block: var(--s-8); }
+.section + .section { padding-block-start: var(--s-6); }
+
+// Page head used by most inner pages
+.page-head {
+  padding-block: var(--s-8) var(--s-6);
+  display: grid;
+  gap: var(--s-4);
+  position: relative;
+  .eyebrow {
+    font-family: var(--f-mono);
+    font-size: var(--fs--1);
+    color: var(--muted);
+    letter-spacing: .06em;
+    display: flex;
+    gap: var(--s-3);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: var(--fs-4);
+    line-height: .98;
+    letter-spacing: -.02em;
+    max-width: 18ch;
+  }
+  .lede {
+    max-width: 60ch;
+    color: var(--fg-2);
+    font-size: var(--fs-1);
+    line-height: 1.6;
+  }
+}
+
+// Two-column page (content + aside)
+.split {
+  display: grid;
+  gap: var(--s-7);
+  grid-template-columns: minmax(0, 1fr);
+  @media (min-width: 960px) {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+
+// Screentone fills
+.tone {
+  background-image: radial-gradient(var(--tone) 1px, transparent 1.3px);
+  background-size: 6px 6px;
+}
+.tone-fine {
+  background-image: radial-gradient(var(--tone) .8px, transparent 1px);
+  background-size: 4px 4px;
+}

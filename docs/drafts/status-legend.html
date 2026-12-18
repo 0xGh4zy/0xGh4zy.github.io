@@ -1,0 +1,10 @@
+<div class="aside-box">
+  <h3>{% include t.html k="status.title" %}</h3>
+  <ul class="legend">
+    {%- assign statuses = "confirmed,advisory,cve,accepted,ongoing,hypothesis" | split: "," -%}
+    {%- for s in statuses %}
+    {% capture sk %}status.{{ s }}{% endcapture %}
+    <li><span class="stamp s-{{ s }}">{{ s }}</span><span>{% include t.html k=sk %}</span></li>
+    {%- endfor %}
+  </ul>
+</div>

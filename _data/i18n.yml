@@ -1,0 +1,114 @@
+# Interface strings (the UI is English-only; articles keep their own language).
+# Use in templates:  {% include t.html k="nav.home" %}
+
+skip: { en: "Skip to content" }
+
+nav.home: { en: "Home" }
+nav.research: { en: "Research" }
+nav.discoveries: { en: "Discoveries" }
+nav.garden: { en: "Garden" }
+nav.about: { en: "About" }
+nav.labs: { en: "CTF & Labs" }
+nav.now: { en: "Now" }
+nav.journal: { en: "Journal" }
+nav.timeline: { en: "Timeline" }
+nav.blogroll: { en: "Blogroll" }
+nav.reading: { en: "Reading list" }
+nav.resources: { en: "Resources" }
+nav.guestbook: { en: "Guestbook" }
+nav.changelog: { en: "Changelog" }
+nav.archive: { en: "Archive" }
+nav.tags: { en: "Tags" }
+nav.categories: { en: "Categories" }
+nav.random: { en: "Random article" }
+nav.rss: { en: "RSS feed" }
+nav.menu: { en: "Menu" }
+nav.close: { en: "Close" }
+nav.primary: { en: "Main" }
+nav.more: { en: "More rooms" }
+nav.elsewhere: { en: "Elsewhere" }
+
+ui.search: { en: "Search" }
+ui.search_ph: { en: "Search articles, notes, tags…" }
+ui.search_hint: { en: "Arabic and English both work. ↑ ↓ to move, Enter to open." }
+ui.no_results: { en: "Nothing found. Try another word." }
+ui.theme: { en: "Switch light / dark" }
+ui.shortcuts: { en: "Keyboard shortcuts" }
+ui.all: { en: "All" }
+ui.filter: { en: "Filter" }
+ui.copy: { en: "Copy" }
+ui.copied: { en: "Copied" }
+ui.loading: { en: "Loading…" }
+ui.count_posts: { en: "articles" }
+ui.empty: { en: "Nothing here yet." }
+
+lang.ar: { en: "Arabic" }
+lang.en: { en: "English" }
+
+post.case: { en: "Case file" }
+post.min: { en: "min read" }
+post.published: { en: "Published" }
+post.updated: { en: "Updated" }
+post.toc: { en: "Contents" }
+post.tags: { en: "Filed under" }
+post.prev: { en: "Previous case" }
+post.next: { en: "Next case" }
+post.related: { en: "Related reading" }
+post.back: { en: "All research" }
+post.questions: { en: "Questions, corrections, or a better payload? Reach me on" }
+post.signoff: { en: "End of file." }
+post.progress: { en: "Reading progress" }
+
+home.fieldlog: { en: "Field log" }
+home.status: { en: "status: brewing coffee" }
+home.lede: { en: "You found the hideout — a quiet corner of the web where I take applications apart to understand how they think. What I find gets written down here: writeups, research, notes, and the occasional half-finished idea." }
+home.contents: { en: "Contents" }
+home.ch1: { en: "Featured case" }
+home.ch2: { en: "Latest entries" }
+home.ch3: { en: "The case board" }
+home.ch4: { en: "Currently obsessed with" }
+home.ch5: { en: "Activity log" }
+home.ch6: { en: "From the hideout" }
+home.ch7: { en: "Leave a trace" }
+home.read_case: { en: "Open the case" }
+home.all_research: { en: "Every writeup" }
+home.board_empty: { en: "The board is clear — for now. Advisories, CVEs and disclosed findings get pinned here only once they are public and verified." }
+home.board_link: { en: "How findings are tracked" }
+home.now: { en: "Right now" }
+home.now_link: { en: "The full /now page" }
+home.guestbook: { en: "Sign the guestbook" }
+home.traces: { en: "If something here helped you, or you just want to say hi, any of these will reach me." }
+
+labels.writeup: { en: "writeup" }
+labels.journal: { en: "journal" }
+labels.note: { en: "note" }
+labels.site: { en: "site" }
+labels.finding: { en: "finding" }
+
+status.title: { en: "Status legend" }
+status.confirmed: { en: "Confirmed vulnerability" }
+status.advisory: { en: "Published advisory" }
+status.cve: { en: "CVE assigned" }
+status.accepted: { en: "Accepted report" }
+status.ongoing: { en: "Ongoing research" }
+status.hypothesis: { en: "Unconfirmed hypothesis" }
+
+garden.seedling: { en: "seedling" }
+garden.budding: { en: "budding" }
+garden.evergreen: { en: "evergreen" }
+garden.backlinks: { en: "Linked from" }
+garden.tended: { en: "Last tended" }
+garden.note: { en: "A personal learning note — not published research." }
+
+footer.made: { en: "Most discoveries start with a question and a cup of coffee." }
+footer.badge: { en: "Link back with my 88×31 button" }
+
+e404.title: { en: "This endpoint returned nothing." }
+e404.body: { en: "The page you requested doesn't exist — or it's very well hidden. Fuzzing won't help this time, but these might:" }
+
+kb.title: { en: "Keyboard shortcuts" }
+kb.search: { en: "Search" }
+kb.theme: { en: "Toggle theme" }
+kb.go: { en: "Go to: home · research · garden · about · now" }
+kb.random: { en: "Random article" }
+kb.help: { en: "This panel" }

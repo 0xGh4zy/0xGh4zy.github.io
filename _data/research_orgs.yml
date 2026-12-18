@@ -1,0 +1,27 @@
+# "Security Research Across" — organizations connected to my security research
+# and responsible disclosures. Logos are the organizations' own marks, kept in
+# assets/images/orgs/ (sources noted per entry). Listing implies no affiliation.
+- name: MongoDB
+  url: https://mongodb.com/
+  logo: /assets/images/orgs/mongodb.svg
+  source: Wikimedia Commons — File:MongoDB_Logo.svg
+- name: AWS
+  url: https://aws.amazon.com/
+  logo: /assets/images/orgs/aws.svg
+  source: Wikimedia Commons — File:Amazon_Web_Services_Logo.svg
+- name: City of Vienna
+  url: https://www.wien.gv.at/
+  logo: /assets/images/orgs/wien.svg
+  source: Wikimedia Commons — File:Logo_Stadt_Wien_04-2019.svg
+- name: Maryland.gov
+  url: https://maryland.gov/
+  logo: /assets/images/orgs/maryland.png
+  source: maryland.gov — /themes/custom/maryland/logo.png
+- name: UXCam
+  url: https://uxcam.com/
+  logo: /assets/images/orgs/uxcam.svg
+  source: uxcam.com — /logo.svg
+- name: XTRM
+  url: https://xtrm.com/
+  logo: /assets/images/orgs/xtrm.svg
+  source: xtrm.com — /assets/images/logo.svg

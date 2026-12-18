@@ -1,0 +1,27 @@
+---
+title: Timeline
+permalink: /timeline/
+eyebrow: "/timeline · milestones"
+lede: Meaningful milestones — publications, findings and moments worth remembering. Real events only.
+description: A timeline of 0xGh4zy's research milestones and publications.
+---
+{%- assign ev = "" | split: "" -%}
+{%- for t in site.data.timeline -%}{%- capture e %}{{ t.date | date: "%Y-%m-%d" }}§{{ t.kind }}§{{ t.text }}§§{{ t.url }}§{% endcapture %}{% assign ev = ev | push: e %}{%- endfor -%}
+{%- for p in site.posts -%}{%- capture e %}{{ p.date | date: "%Y-%m-%d" }}§writeup§Published “{{ p.title }}”§§{{ p.url }}§{{ p.lang | default: site.lang }}{% endcapture %}{% assign ev = ev | push: e %}{%- endfor -%}
+{%- for f in site.findings -%}{%- if f.status == "cve" or f.status == "advisory" or f.status == "confirmed" or f.status == "accepted" -%}{%- capture e %}{{ f.date | date: "%Y-%m-%d" }}§research§{{ f.title }}§{{ f.title }}§{{ f.url }}§{% endcapture %}{% assign ev = ev | push: e %}{%- endif -%}{%- endfor -%}
+{%- assign ev = ev | sort | reverse -%}
+<ol class="timeline">
+  {%- assign cur_year = "" -%}
+  {%- for e in ev %}
+  {%- assign x = e | split: "§" -%}
+  {%- assign yr = x[0] | slice: 0, 4 -%}
+  {%- if yr != cur_year %}<li class="tl-year" aria-hidden="true">{{ yr }}</li>{% assign cur_year = yr %}{% endif %}
+  <li data-kind="{{ x[1] }}">
+    <time datetime="{{ x[0] }}">{{ x[0] }}</time>
+    <div class="tl-body">
+      <span class="tl-kind">{{ x[1] }}</span>
+      <span class="tl-text">{% if x[4] != "" %}<a href="{{ x[4] | relative_url }}">{% endif %}{{ x[2] }}{% if x[4] != "" %}</a>{% endif %}</span>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

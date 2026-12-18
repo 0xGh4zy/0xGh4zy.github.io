@@ -1,0 +1,68 @@
+---
+title: Research & Writeups
+permalink: /research/
+eyebrow: "/research"
+lede: Technical writeups and security research — some in Arabic, some in English, each in the language it was written in.
+description: Web security writeups and vulnerability research by 0xGh4zy, in Arabic and English. Searchable by topic, tag and language.
+---
+{%- assign cats = site.categories | sort -%}
+{%- assign tags = site.tags | sort -%}
+{%- assign n_ar = site.posts | where: "lang", "ar" | size -%}
+{%- assign n_en = site.posts.size | minus: n_ar -%}
+
+<div class="filters" data-filter-root>
+  <div class="f-row">
+    <label class="f-k" for="f-q">{% include t.html k="ui.filter" %}</label>
+    <input id="f-q" type="search" dir="auto" autocomplete="off" data-f="q" placeholder="title, payload, technique…">
+    <span class="f-count" aria-live="polite"><span data-f-count>{{ site.posts.size }}</span> / {{ site.posts.size }}</span>
+  </div>
+  <div class="f-row" role="group" aria-label="Language">
+    <span class="f-k">Language</span>
+    <div class="chips">
+      <button class="chip" type="button" data-f="lang" data-v="" aria-pressed="true">{% include t.html k="ui.all" %}</button>
+      <button class="chip" type="button" data-f="lang" data-v="en" aria-pressed="false">English <span class="n">{{ n_en }}</span></button>
+      <button class="chip" type="button" data-f="lang" data-v="ar" aria-pressed="false">Arabic <span class="n">{{ n_ar }}</span></button>
+    </div>
+  </div>
+  <div class="f-row" role="group" aria-label="Category">
+    <span class="f-k">{% include t.html k="nav.categories" %}</span>
+    <div class="chips">
+      <button class="chip" type="button" data-f="cat" data-v="" aria-pressed="true">{% include t.html k="ui.all" %}</button>
+      {%- for c in cats %}
+      <button class="chip" type="button" data-f="cat" data-v="{{ c[0] | downcase }}" aria-pressed="false">{{ c[0] }} <span class="n">{{ c[1].size }}</span></button>
+      {%- endfor %}
+    </div>
+  </div>
+  <div class="f-row" role="group" aria-label="Tag">
+    <span class="f-k">{% include t.html k="nav.tags" %}</span>
+    <div class="chips">
+      <button class="chip" type="button" data-f="tag" data-v="" aria-pressed="true">{% include t.html k="ui.all" %}</button>
+      {%- for t in tags %}
+      <button class="chip" type="button" data-f="tag" data-v="{{ t[0] | downcase | replace: ' ', '' }}" aria-pressed="false">#{{ t[0] }} <span class="n">{{ t[1].size }}</span></button>
+      {%- endfor %}
+    </div>
+  </div>
+</div>
+
+<div data-filter-list>
+{%- assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- for y in by_year %}
+  <section data-year-group>
+    <h2 class="year-mark">{{ y.name }}</h2>
+    <ol class="index">
+      {%- for p in y.items %}
+      {% include post-row.html post=p %}
+      {%- endfor %}
+    </ol>
+  </section>
+{%- endfor %}
+  <p class="empty" data-filter-empty hidden><span class="empty-k">0 results</span>{% include t.html k="ui.no_results" %}</p>
+</div>
+
+<p style="margin-top:2.5rem" class="chips">
+  <a class="chip" href="{{ '/archives/' | relative_url }}">{% include t.html k="nav.archive" %}</a>
+  <a class="chip" href="{{ '/categories/' | relative_url }}">{% include t.html k="nav.categories" %}</a>
+  <a class="chip" href="{{ '/tags/' | relative_url }}">{% include t.html k="nav.tags" %}</a>
+  <a class="chip" href="{{ '/labs/' | relative_url }}">{% include t.html k="nav.labs" %}</a>
+  <a class="chip" href="{{ '/random/' | relative_url }}">{% include t.html k="nav.random" %}</a>
+</p>

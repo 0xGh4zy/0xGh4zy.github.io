@@ -1,0 +1,20 @@
+# Blogroll — independent sites and researchers worth following.
+# Starter list: keep the ones you actually read, add your own.
+- name: PortSwigger Research
+  url: https://portswigger.net/research
+  note: Deep web security research from the Burp Suite team.
+- name: 0xdf hacks stuff
+  url: https://0xdf.gitlab.io/
+  note: Thorough Hack The Box and CTF writeups.
+- name: Orange Tsai
+  url: https://blog.orange.tw/
+  note: Landmark research on parsers, SSRF and pre-auth bugs.
+- name: Sam Curry
+  url: https://samcurry.net/
+  note: Long-form bug bounty and vulnerability research write-ups.
+- name: James' Coffee Blog
+  url: https://jamesg.blog/
+  note: IndieWeb ideas that helped shape this site.
+- name: IndieWeb
+  url: https://indieweb.org/
+  note: The people-focused alternative to the corporate web.

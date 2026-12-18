@@ -1,0 +1,24 @@
+---
+title: Research Journal
+permalink: /journal/
+eyebrow: "/journal · short entries"
+lede: Short observations, small discoveries and unfinished ideas. Not every thought needs to become an article.
+description: 0xGh4zy's research journal — short technical observations and unfinished ideas.
+---
+{%- assign entries = site.journal | sort: "date" | reverse -%}
+{%- if entries.size > 0 %}
+<ol class="journal">
+  {%- for e in entries %}
+  {%- assign el = e.lang | default: site.lang -%}
+  <li class="entry" id="{{ e.slug }}">
+    <p class="e-date"><a href="#{{ e.slug }}"><time datetime="{{ e.date | date_to_xmlschema }}">{{ e.date | date: "%Y-%m-%d" }}</time></a>{% if e.mood %}<span class="mood">{{ e.mood }}</span>{% endif %}</p>
+    <div lang="{{ el }}" dir="{% if el == 'ar' %}rtl{% else %}ltr{% endif %}">
+      {%- if e.title %}<h2 class="e-title" dir="auto">{{ e.title }}</h2>{% endif %}
+      <div class="prose">{{ e.content }}</div>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+{%- else %}
+<p class="empty">{% include t.html k="ui.empty" %}</p>
+{%- endif %}

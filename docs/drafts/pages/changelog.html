@@ -1,0 +1,18 @@
+---
+title: Changelog
+permalink: /changelog/
+eyebrow: "/changelog · git log --oneline"
+lede: Changes to this website itself — the hideout gets renovated from time to time.
+description: Changelog of the 0xGh4zy website.
+---
+<ol class="journal">
+  {%- for c in site.data.changelog %}
+  <li class="entry" id="v{{ c.version | replace: '.', '-' }}">
+    <p class="e-date"><time datetime="{{ c.date | date_to_xmlschema }}">{{ c.date | date: "%Y-%m-%d" }}</time><span class="mood">v{{ c.version }}</span></p>
+    <div lang="en" dir="ltr">
+      <h2 class="e-title">{{ c.title }}</h2>
+      <ul class="prose" style="font-size:1rem">{% for ch in c.changes %}<li>{{ ch }}</li>{% endfor %}</ul>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

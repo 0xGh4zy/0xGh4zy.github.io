@@ -1,0 +1,25 @@
+---
+title: Reading list
+permalink: /reading/
+eyebrow: "/reading · the shelf"
+lede: Books, papers and documentation — read, reading, and waiting on the shelf.
+description: Security books, research papers and documentation on 0xGh4zy's reading list.
+---
+{%- assign order = "reading,recommended,queued,done" | split: "," -%}
+{%- for s in order %}
+{%- assign items = site.data.reading | where: "status", s -%}
+{%- if items.size > 0 %}
+<div class="ledger-group">
+  <h2>{{ s }}</h2>
+  <ul class="ledger ext-list">
+    {%- for r in items %}
+    <li>
+      <span class="l-name" dir="auto">{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</span>
+      <span class="l-side">{{ r.kind }} · <span class="shelf-status" data-s="{{ r.status }}">{{ r.status }}</span></span>
+      <span class="l-note" dir="auto">{{ r.by }}{% if r.note %} — {{ r.note }}{% endif %}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endif %}
+{%- endfor %}

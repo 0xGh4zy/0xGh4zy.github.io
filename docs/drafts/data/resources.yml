@@ -1,0 +1,22 @@
+# Curated resources, grouped. Starter set — prune and extend freely.
+- group: Learning
+  items:
+    - { name: PortSwigger Web Security Academy, url: "https://portswigger.net/web-security", note: "Free labs for every major web vulnerability class." }
+    - { name: Hack The Box Academy, url: "https://academy.hackthebox.com/", note: "Structured paths — the CWES/Web Penetration Tester path lives here." }
+    - { name: OWASP Cheat Sheet Series, url: "https://cheatsheetseries.owasp.org/", note: "Concise defensive guidance per topic." }
+- group: References
+  items:
+    - { name: PayloadsAllTheThings, url: "https://github.com/swisskyrepo/PayloadsAllTheThings", note: "Payload lists and bypasses by vulnerability class." }
+    - { name: HackTricks, url: "https://book.hacktricks.wiki/", note: "Methodology notes for almost everything." }
+    - { name: GTFOBins, url: "https://gtfobins.github.io/", note: "Unix binaries that can be abused." }
+    - { name: MDN Web Docs — HTTP, url: "https://developer.mozilla.org/en-US/docs/Web/HTTP", note: "The reference for how the web actually works." }
+- group: Tools
+  items:
+    - { name: Burp Suite, url: "https://portswigger.net/burp", note: "Intercepting proxy — used throughout the writeups here." }
+    - { name: ffuf, url: "https://github.com/ffuf/ffuf", note: "Fast web fuzzer." }
+    - { name: sqlmap, url: "https://sqlmap.org/", note: "Automated SQL injection detection and exploitation." }
+    - { name: CyberChef, url: "https://gchq.github.io/CyberChef/", note: "Encode, decode, transform." }
+- group: Advisories & CVEs
+  items:
+    - { name: GitHub Advisory Database, url: "https://github.com/advisories", note: "Searchable advisories across ecosystems." }
+    - { name: CVE Program, url: "https://www.cve.org/", note: "The CVE list and assignment process." }

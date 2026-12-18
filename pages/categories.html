@@ -1,0 +1,16 @@
+---
+title: Categories
+permalink: /categories/
+eyebrow: "/categories"
+description: Articles by category.
+---
+{%- assign cats = site.categories | sort -%}
+<div class="term-cloud" style="margin-bottom:3rem">
+{%- for c in cats %}<a class="chip" href="{{ c[0] | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ c[0] }} <span class="n">{{ c[1].size }}</span></a>{% endfor %}
+</div>
+{%- for c in cats %}
+<section class="term-group" id="{{ c[0] | slugify }}">
+  <h2 class="year-mark" style="font-size:var(--fs-3)"><a href="{{ c[0] | slugify | prepend: '/categories/' | append: '/' | relative_url }}" style="text-decoration:none;color:inherit">{{ c[0] }}</a></h2>
+  <ol class="index">{% for p in c[1] %}{% include post-row.html post=p %}{% endfor %}</ol>
+</section>
+{%- endfor %}

@@ -1,0 +1,24 @@
+# Reading list. status: reading | queued | done | recommended
+# Starter entries — edit to reflect what you are actually reading.
+- title: The Web Application Hacker's Handbook (2nd ed.)
+  by: Dafydd Stuttard, Marcus Pinto
+  kind: book
+  status: queued
+- title: Real-World Bug Hunting
+  by: Peter Yaworski
+  kind: book
+  status: queued
+- title: The Tangled Web
+  by: Michal Zalewski
+  kind: book
+  status: queued
+- title: OWASP Web Security Testing Guide
+  by: OWASP
+  url: https://owasp.org/www-project-web-security-testing-guide/
+  kind: documentation
+  status: queued
+- title: PortSwigger Research — "Smashing the state machine"
+  by: James Kettle
+  url: https://portswigger.net/research/smashing-the-state-machine
+  kind: paper
+  status: queued

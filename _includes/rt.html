@@ -1,0 +1,1 @@
+{%- assign _w = include.doc.content | strip_html | number_of_words -%}{%- assign _m = _w | divided_by: 200 | at_least: 1 -%}{{ _m }}

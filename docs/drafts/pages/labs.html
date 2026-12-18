@@ -1,0 +1,21 @@
+---
+title: CTF & Labs
+permalink: /labs/
+eyebrow: "/labs · practice range"
+lede: Skill assessments, CTF challenges and exploitation experiments — the training ground where techniques get learned before they get used.
+description: CTF writeups, Hack The Box skill assessments and lab notes by 0xGh4zy.
+---
+{%- assign labs = "" | split: "" -%}
+{%- for p in site.posts -%}{%- for c in p.categories -%}{%- if site.labs_categories contains c %}{% assign labs = labs | push: p %}{% break %}{% endif -%}{%- endfor -%}{%- endfor -%}
+{%- if labs.size > 0 %}
+<ol class="index">
+  {%- for p in labs %}{% include post-row.html post=p %}{% endfor %}
+</ol>
+{%- else %}
+<p class="empty">{% include t.html k="ui.empty" %}</p>
+{%- endif %}
+{%- assign labnotes = site.notes | where_exp: "n", "n.tags contains 'lab'" -%}
+{%- if labnotes.size > 0 %}
+<h2 class="year-mark" style="font-size:var(--fs-3)">{% include t.html k="nav.garden" %}</h2>
+<ul class="garden-map">{% for n in labnotes %}{% include plot.html n=n %}{% endfor %}</ul>
+{%- endif %}

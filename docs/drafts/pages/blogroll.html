@@ -1,0 +1,24 @@
+---
+title: Blogroll
+permalink: /blogroll/
+eyebrow: "/blogroll · the neighbours"
+lede: Independent sites, researchers and writers I learn from. The web is better when we link to each other.
+description: Independent security researchers and personal websites recommended by 0xGh4zy.
+---
+<ul class="ledger ext-list">
+  {%- for b in site.data.blogroll %}
+  <li>
+    <span class="l-name"><a href="{{ b.url }}" rel="noopener">{{ b.name }}</a></span>
+    <span class="l-side" dir="ltr">{{ b.url | remove: "https://" | remove: "http://" | remove_last: "/" }}</span>
+    <span class="l-note">{{ b.note }}</span>
+  </li>
+  {%- endfor %}
+</ul>
+
+<section id="link-back" style="margin-top:4rem;scroll-margin-top:5rem" class="split">
+  <div>
+    <h2 class="year-mark" style="font-size:var(--fs-3)">{% include t.html k="footer.badge" %}</h2>
+    <p style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap"><img src="{{ '/assets/images/88x31.svg' | relative_url }}" width="88" height="31" alt="0xGh4zy — 88 by 31 button" style="image-rendering:pixelated"> <img src="{{ '/assets/images/88x31.svg' | relative_url }}" width="176" height="62" alt="" style="image-rendering:pixelated"></p>
+    <figure class="code-block code-code" dir="ltr" data-lang="html" style="margin-top:1.5rem"><figcaption class="code-head"><span class="code-lang">html</span></figcaption><pre tabindex="0"><code>&lt;a href="{{ '/' | absolute_url }}"&gt;&lt;img src="{{ '/assets/images/88x31.svg' | absolute_url }}" width="88" height="31" alt="0xGh4zy"&gt;&lt;/a&gt;</code></pre></figure>
+  </div>
+</section>

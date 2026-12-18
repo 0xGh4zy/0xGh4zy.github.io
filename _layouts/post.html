@@ -1,0 +1,126 @@
+---
+layout: default
+---
+{%- assign plang = page.lang | default: site.lang -%}
+{%- if plang == "ar" %}{% assign pdir = "rtl" %}{% else %}{% assign pdir = "ltr" %}{% endif -%}
+{%- assign updated = page.updated | default: page.last_modified_at -%}
+{%- assign cover = page.image.path | default: page.image -%}
+
+<div class="wrap">
+  <article class="post" lang="{{ plang }}" dir="{{ pdir }}" itemscope itemtype="https://schema.org/BlogPosting">
+    <header class="post-head">
+      <div class="crumbs" dir="ltr">
+        <span class="case ui-iso">{% include t.html k="post.case" %} №{% include case-no.html url=page.url %}</span><span aria-hidden="true">/</span>
+        <a href="{{ '/#blog' | relative_url }}">Blog</a>
+        {%- for c in page.categories %}
+        <span aria-hidden="true">/</span><a href="{{ c | slugify | prepend: '/categories/' | append: '/' | relative_url }}" dir="ltr">{{ c }}</a>
+        {%- endfor %}
+      </div>
+      <h1 dir="auto" itemprop="headline">{{ page.title }}</h1>
+      {%- if page.description %}
+      <p class="dek" dir="auto" itemprop="description">{{ page.description }}</p>
+      {%- endif %}
+      <dl class="post-meta" dir="ltr">
+        <div class="ui-iso">{% include lang-badge.html lang=plang %}</div>
+        <div class="ui-iso"><dt>{% include t.html k="post.published" %}</dt> <dd><time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%Y-%m-%d" }}</time></dd></div>
+        {%- if updated %}
+        {%- assign d1 = page.date | date: "%Y-%m-%d" -%}{%- assign d2 = updated | date: "%Y-%m-%d" -%}
+        {%- if d1 != d2 %}
+        <div class="ui-iso"><dt>{% include t.html k="post.updated" %}</dt> <dd><time datetime="{{ updated | date_to_xmlschema }}" itemprop="dateModified">{{ d2 }}</time></dd></div>
+        {%- endif %}{%- endif %}
+        <div><dd class="ui-iso">{% include rt.html doc=page %} {% include t.html k="post.min" %}</dd></div>
+      </dl>
+    </header>
+
+    {%- if cover %}
+    <figure class="post-cover">
+      <img src="{{ cover | relative_url }}" alt="{{ page.image.alt | default: page.title | escape }}" fetchpriority="high" decoding="async"{% if page.image.width %} width="{{ page.image.width }}" height="{{ page.image.height }}"{% endif %}>
+    </figure>
+    {%- endif %}
+
+    <div class="reader">
+      <div>
+        {%- if page.toc != false and page.toc_items.size > 2 %}
+        <details class="toc-inline">
+          <summary>{% include t.html k="post.toc" %}</summary>
+          <nav class="toc" aria-label="Table of contents">{% include toc.html items=page.toc_items %}</nav>
+        </details>
+        {%- endif %}
+
+        <div class="prose" itemprop="articleBody">
+{{ content }}
+        </div>
+
+        <footer class="post-end">
+          <p class="signoff"><span>EOF</span></p>
+
+          {%- if page.tags.size > 0 %}
+          <div>
+            <p class="tags-line"><span class="muted">{% include t.html k="post.tags" %}</span>
+              {%- for t in page.tags %}
+              <a href="{{ t | slugify | prepend: '/tags/' | append: '/' | relative_url }}">#{{ t | strip }}</a>
+              {%- endfor %}
+            </p>
+          </div>
+          {%- endif %}
+
+          <div class="reach">
+            <p>{% include t.html k="post.questions" %}</p>
+            <ul class="social">
+              {%- for s in site.data.social %}
+              <li>{% if s.copy %}<button type="button" data-copy="{{ s.copy }}"><svg aria-hidden="true"><use href="#i-{{ s.icon }}"/></svg>{{ s.name }} <span class="mono muted">{{ s.copy }}</span></button>{% else %}<a href="{{ s.url }}" rel="noopener"><svg aria-hidden="true"><use href="#i-{{ s.icon }}"/></svg>{{ s.name }}</a>{% endif %}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+
+          {%- if page.previous or page.next %}
+          <nav class="pager" aria-label="Previous and next articles">
+            {%- if page.previous %}
+            <a class="prev" href="{{ page.previous.url | relative_url }}" rel="prev"><span class="k">← {% include t.html k="post.prev" %}</span><span class="ttl" dir="auto" lang="{{ page.previous.lang | default: site.lang }}">{{ page.previous.title }}</span></a>
+            {%- endif %}
+            {%- if page.next %}
+            <a class="next" href="{{ page.next.url | relative_url }}" rel="next"><span class="k">{% include t.html k="post.next" %} →</span><span class="ttl" dir="auto" lang="{{ page.next.lang | default: site.lang }}">{{ page.next.title }}</span></a>
+            {%- endif %}
+          </nav>
+          {%- endif %}
+
+          {%- comment -%} Related: posts sharing a tag or category, best first. {%- endcomment -%}
+          {%- assign related = "" | split: "" -%}
+          {%- for p in site.posts -%}
+            {%- if p.url == page.url %}{% continue %}{% endif -%}
+            {%- assign score = 0 -%}
+            {%- for t in p.tags %}{% if page.tags contains t %}{% assign score = score | plus: 2 %}{% endif %}{% endfor -%}
+            {%- for c in p.categories %}{% if page.categories contains c %}{% assign score = score | plus: 1 %}{% endif %}{% endfor -%}
+            {%- if score > 0 -%}
+              {%- assign key = 100 | minus: score | prepend: "000" | slice: -3, 3 -%}
+              {%- capture entry %}{{ key }}§{{ p.url }}{% endcapture -%}
+              {%- assign related = related | push: entry -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if related.size > 0 %}
+          <section class="related" aria-labelledby="rel-h">
+            <h2 id="rel-h">{% include t.html k="post.related" %}</h2>
+            <ol class="index">
+              {%- assign related = related | sort -%}
+              {%- for r in related limit: 3 -%}
+                {%- assign rurl = r | split: "§" | last -%}
+                {%- assign rp = site.posts | where: "url", rurl | first -%}
+                {% include post-row.html post=rp %}
+              {%- endfor %}
+            </ol>
+          </section>
+          {%- endif %}
+        </footer>
+      </div>
+
+      {%- if page.toc != false and page.toc_items.size > 2 %}
+      <aside class="toc-aside">
+        <nav class="toc" aria-labelledby="toc-h">
+          <h2 id="toc-h">{% include t.html k="post.toc" %}</h2>
+          {% include toc.html items=page.toc_items %}
+        </nav>
+      </aside>
+      {%- endif %}
+    </div>
+  </article>
+</div>

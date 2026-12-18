@@ -1,0 +1,10 @@
+---
+title: Tags
+permalink: /tags/
+eyebrow: "/tags"
+description: Articles by tag.
+---
+{%- assign tags = site.tags | sort -%}
+<div class="term-cloud">
+{%- for t in tags %}<a class="chip" href="{{ t[0] | slugify | prepend: '/tags/' | append: '/' | relative_url }}">#{{ t[0] }} <span class="n">{{ t[1].size }}</span></a>{% endfor %}
+</div>

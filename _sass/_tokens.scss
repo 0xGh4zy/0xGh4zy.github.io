@@ -1,0 +1,78 @@
+// ───────────────────────────────────────────────────────────
+//  Design tokens — The Researcher's Hideout
+//  Black, off-white and grays. Meaning comes from weight, size,
+//  line style and motion — not from colour.
+// ───────────────────────────────────────────────────────────
+
+:root {
+  // Fonts
+  --f-display: "Instrument Serif", "IBM Plex Sans Arabic", Georgia, serif;
+  --f-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-ar: "IBM Plex Sans Arabic", "IBM Plex Sans", "Segoe UI", Tahoma, sans-serif;
+  --f-ar-display: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  // Type scale (fluid)
+  --fs--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
+  --fs-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
+  --fs-2: clamp(1.4rem, 1.25rem + 0.7vw, 1.75rem);
+  --fs-3: clamp(1.8rem, 1.5rem + 1.4vw, 2.6rem);
+  --fs-4: clamp(2.4rem, 1.8rem + 3vw, 4.4rem);
+  --fs-hero: clamp(3.6rem, 1.6rem + 10vw, 10.5rem);
+
+  // Space
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem; --s-9: 7rem;
+
+  --measure: 68ch;
+  --wrap: 1240px;
+  --radius: 0;
+  --ink-border: 2px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+// Dark (default)
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --bg-2: #131313;
+  --bg-3: #1b1b1b;
+  --fg: #ededeb;
+  --fg-2: #bdbdb8;
+  --muted: #85857f;
+  --line: #242424;
+  --line-2: #363636;
+  --accent: var(--fg);      // the only "accent" is full-strength ink
+  --accent-ink: var(--bg);
+  --tone: rgba(237, 237, 235, .12); // halftone dots
+  --paper: #efeeea;         // portrait panel, bubble, lightbox mount
+  --paper-ink: #0b0b0b;
+  --code-bg: #0f0f0f;
+  --code-head: #151515;
+  --mark: rgba(237, 237, 235, .2);
+  --shadow: 0 1px 0 rgba(0,0,0,.4), 0 14px 40px -18px rgba(0,0,0,.8);
+}
+
+// Light — off-white paper, black ink
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f3ef;
+  --bg-2: #ebeae5;
+  --bg-3: #e1e0da;
+  --fg: #0d0d0d;
+  --fg-2: #33332f;
+  --muted: #64645e;
+  --line: #d6d5cf;
+  --line-2: #b9b8b1;
+  --accent: var(--fg);
+  --accent-ink: var(--bg);
+  --tone: rgba(13, 13, 13, .14);
+  --paper: #fbfaf7;
+  --paper-ink: #0d0d0d;
+  --code-bg: #f9f8f5;
+  --code-head: #efeee9;
+  --mark: rgba(13, 13, 13, .14);
+  --shadow: 0 1px 0 rgba(0,0,0,.05), 0 14px 40px -20px rgba(0,0,0,.3);
+}

@@ -1,0 +1,21 @@
+---
+title: Resources
+permalink: /resources/
+eyebrow: "/resources · the toolbox"
+lede: Tools, references and learning material I keep coming back to.
+description: Curated security tools, references and learning resources from 0xGh4zy.
+---
+{%- for g in site.data.resources %}
+<div class="ledger-group">
+  <h2>{{ g.group }}</h2>
+  <ul class="ledger ext-list">
+    {%- for r in g.items %}
+    <li>
+      <span class="l-name"><a href="{{ r.url }}" rel="noopener">{{ r.name }}</a></span>
+      <span class="l-side" dir="ltr">{{ r.url | split: "/" | slice: 2 | first }}</span>
+      <span class="l-note">{{ r.note }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endfor %}

@@ -1,0 +1,11 @@
+{%- assign _pf = site.static_files | where: "path", site.portrait | first -%}
+{%- if _pf -%}
+{%- assign _webp = site.portrait | replace: ".png", ".webp" | replace: ".jpg", ".webp" -%}
+{%- assign _wf = site.static_files | where: "path", _webp | first -%}
+<picture>
+  {%- if _wf %}<source srcset="{{ _webp | relative_url }}" type="image/webp">{% endif %}
+  <img src="{{ site.portrait | relative_url }}" alt="Black-and-white photo of Youssef Wael (0xGh4zy)" width="900" height="1200"{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+</picture>
+{%- else -%}
+<div class="portrait-missing" role="img" aria-label="Portrait frame (image not added yet)"><span class="pm-k">portrait.png</span><span dir="ltr">{{ site.portrait }}</span></div>
+{%- endif -%}

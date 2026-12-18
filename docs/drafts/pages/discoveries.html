@@ -1,0 +1,39 @@
+---
+title: Discoveries
+permalink: /discoveries/
+eyebrow: "/discoveries · vulnerability research"
+lede: Security advisories, CVEs, responsible disclosures and research findings. Only verified, public information is pinned here — and every entry says exactly how confirmed it is.
+description: Vulnerability research by 0xGh4zy — published advisories, CVEs and responsible disclosures, with a clear verification status for each.
+---
+{%- assign all = site.findings | sort: "date" | reverse -%}
+<div class="split">
+  <div>
+    {%- if all.size > 0 %}
+    {%- assign groups = "cve,advisory,confirmed,accepted,ongoing,hypothesis" | split: "," -%}
+    {%- for g in groups %}
+      {%- assign items = all | where: "status", g -%}
+      {%- if items.size > 0 %}
+      {% capture sk %}status.{{ g }}{% endcapture %}
+      <h2 class="year-mark" style="font-size:var(--fs-3)">{% include t.html k=sk %}</h2>
+      <ul class="finding-cards">{% for f in items %}{% include finding-card.html f=f %}{% endfor %}</ul>
+      {%- endif %}
+    {%- endfor %}
+    {%- else %}
+    <div class="board-empty" style="border:1.5px dashed var(--line-2)">
+      <div class="pin-card" aria-hidden="true" dir="ltr"><b>CASE BOARD</b>0 published · 0 CVEs<br>status: watching</div>
+      <p>{% include t.html k="home.board_empty" %}</p>
+    </div>
+    {%- endif %}
+
+    <div class="prose" style="margin-top:3rem">
+      <h2 dir="auto">How findings are tracked</h2>
+      <div class="" lang="en">
+        <p>Each finding gets a status stamp so nothing is overstated. A <em>hypothesis</em> is an idea I haven't been able to prove; <em>ongoing research</em> is something I'm actively testing; an <em>accepted report</em> was validated by a vendor or bug bounty program; a <em>confirmed vulnerability</em> is reproduced and fixed or acknowledged; <em>published advisory</em> and <em>CVE assigned</em> mean there is a public reference you can check.</p>
+        <p>Nothing is published here before it's fixed or publicly disclosed, and program rules always win: if a program doesn't allow disclosure, the finding doesn't appear — not even vaguely.</p>
+      </div>
+    </div>
+  </div>
+  <aside>
+    {% include status-legend.html %}
+  </aside>
+</div>

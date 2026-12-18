@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges">
+  <rect width="88" height="31" fill="#0b0b0b"/>
+  <rect x="1" y="1" width="86" height="29" fill="none" stroke="#ededeb" stroke-width="1"/>
+  <rect x="4" y="4" width="23" height="23" fill="#ededeb"/>
+  <rect x="9" y="19" width="9" height="3" fill="#0b0b0b"/>
+  <text x="56" y="15" font-family="'IBM Plex Mono',Consolas,monospace" font-size="10" fill="#ededeb" text-anchor="middle">0xGh4zy</text>
+  <text x="56" y="25" font-family="'IBM Plex Mono',Consolas,monospace" font-size="6" fill="#8a8a86" text-anchor="middle" letter-spacing=".4">HACK TO LEARN</text>
+</svg>

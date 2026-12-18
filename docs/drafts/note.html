@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- assign plang = page.lang | default: site.lang -%}
+{%- assign stage = page.stage | default: "seedling" -%}
+<div class="wrap">
+  <article lang="{{ plang }}" dir="{% if plang == 'ar' %}rtl{% else %}ltr{% endif %}">
+    <header class="post-head">
+      <div class="crumbs" dir="ltr">
+        <a href="{{ '/garden/' | relative_url }}">{% include t.html k="nav.garden" %}</a>
+        <span aria-hidden="true">/</span>
+        {% capture sk %}garden.{{ stage }}{% endcapture %}<span class="stage" data-stage="{{ stage }}">{% include t.html k=sk %}</span>
+        {%- assign tended = page.updated | default: page.last_modified_at | default: page.date -%}
+        {%- if tended %}<span aria-hidden="true">·</span><span>{% include t.html k="garden.tended" %} <time datetime="{{ tended | date_to_xmlschema }}">{{ tended | date: "%Y-%m-%d" }}</time></span>{% endif %}
+      </div>
+      <h1 dir="auto">{{ page.title }}</h1>
+      {%- if page.description %}<p class="dek" dir="auto">{{ page.description }}</p>{% endif %}
+    </header>
+    <p class="note-banner">{% include t.html k="garden.note" %}</p>
+    <div class="prose">
+{{ content }}
+    </div>
+
+    {%- comment -%} Backlinks: any note, post or finding whose content links here. {%- endcomment -%}
+    {%- assign needle = page.url -%}
+    {%- capture bl -%}
+      {%- for n in site.notes -%}{%- if n.url != page.url and n.content contains needle %}<li><a href="{{ n.url | relative_url }}" dir="auto">{{ n.title }}</a> <span class="muted mono" style="font-size:.72rem">{% include t.html k="labels.note" %}</span></li>{% endif -%}{%- endfor -%}
+      {%- for n in site.posts -%}{%- if n.content contains needle %}<li><a href="{{ n.url | relative_url }}" dir="auto">{{ n.title }}</a> <span class="muted mono" style="font-size:.72rem">{% include t.html k="labels.writeup" %}</span></li>{% endif -%}{%- endfor -%}
+    {%- endcapture -%}
+    {%- if bl != "" %}
+    <section class="backlinks"><h2>{% include t.html k="garden.backlinks" %}</h2><ul>{{ bl }}</ul></section>
+    {%- endif %}
+    {%- if page.tags.size > 0 %}
+    <div class="chips" style="margin-top:2rem">{% for t in page.tags %}<span class="chip">#{{ t }}</span>{% endfor %}</div>
+    {%- endif %}
+  </article>
+</div>

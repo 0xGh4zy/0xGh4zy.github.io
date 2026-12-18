@@ -1,0 +1,37 @@
+---
+layout: page
+title: About
+permalink: /about/
+compact: true
+description: Youssef Wael (0xGh4zy) — security researcher and bug bounty hunter, computer science student at FCIS, Ain Shams University.
+---
+
+<div class="about-grid">
+  <div class="about-main">
+    <p class="about-intro">Hi, I'm Youssef Wael — 0xGh4zy. I'm a security researcher and bug bounty hunter who likes figuring out how web applications really work and where they quietly break. When I find something worth explaining, I write it up here, usually with a cup of coffee nearby.</p>
+
+    <dl class="facts">
+      <div><dt>Education</dt><dd>Computer Science — FCIS, Ain Shams University</dd></div>
+      <div><dt>Interests</dt><dd>{% for i in site.data.interests %}{{ i.name }}{% unless forloop.last %}<span class="sep" aria-hidden="true"> · </span>{% endunless %}{% endfor %}</dd></div>
+      <div><dt>Completed</dt><dd><a href="https://academy.hackthebox.com/achievement/1697759/path/17" rel="noopener" class="ext">Hack The Box Academy — Web Penetration Tester path</a></dd></div>
+    </dl>
+  </div>
+
+  <aside class="about-side">
+    <figure class="about-portrait">
+      {% include portrait.html %}
+      <figcaption>0xGh4zy</figcaption>
+    </figure>
+  </aside>
+</div>
+
+{% include research-orgs.html %}
+
+<section class="about-block find-me" aria-labelledby="ab-find">
+  <h2 id="ab-find">Find me around</h2>
+  <ul class="find-links">
+    {%- for s in site.data.social %}
+    <li>{% if s.copy %}<button type="button" data-copy="{{ s.copy }}"><svg aria-hidden="true"><use href="#i-{{ s.icon }}"/></svg><span class="fl-name">{{ s.name }}</span><span class="fl-handle">{{ s.copy }} · copy</span></button>{% else %}<a href="{{ s.url }}" rel="{% if s.rel %}{{ s.rel }} {% endif %}noopener"><svg aria-hidden="true"><use href="#i-{{ s.icon }}"/></svg><span class="fl-name">{{ s.name }}</span><span class="fl-handle">{{ s.url | remove: "https://" | remove: "www." | remove_last: "/" }}</span></a>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+</section>

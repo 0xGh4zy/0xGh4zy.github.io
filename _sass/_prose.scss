@@ -1,0 +1,261 @@
+// ───────────────────────────── Prose — the reading room
+// Direction model:
+//   <article lang dir>  sets the base (rtl for Arabic, ltr for English).
+//   Blocks carry dir="auto" (added at build time) so each paragraph follows
+//   its own first strong character; headings align with the article base.
+//   Code, payloads, URLs are isolated LTR.
+
+.prose {
+  font-size: 1.075rem;
+  line-height: 1.78;
+  color: var(--fg);
+  max-width: var(--measure);
+  overflow-wrap: break-word;
+
+  &:lang(ar) {
+    font-family: var(--f-ar);
+    font-size: 1.14rem;
+    line-height: 2;
+    word-spacing: .02em;
+  }
+
+  > * + * { margin-block-start: 1.15em; }
+  > div[dir] > * + * { margin-block-start: 1.15em; }
+  > div[dir] + * , * + div[dir] { margin-block-start: 1.15em; }
+
+  p, li, dd, td, th, blockquote, figcaption { text-align: start; }
+
+  h2, h3, h4 {
+    text-align: start;
+    position: relative;
+    scroll-margin-top: 5rem;
+  }
+  h2 {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: var(--fs-3);
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    margin-block-start: 2.2em;
+    padding-block-start: .55em;
+    border-top: 1px solid var(--line);
+    &:dir(rtl) { font-family: var(--f-ar-display); font-weight: 600; font-size: 1.6em; line-height: 1.5; }
+  }
+  h3 {
+    font-family: var(--f-sans);
+    font-weight: 600;
+    font-size: var(--fs-1);
+    margin-block-start: 1.9em;
+    letter-spacing: -.005em;
+    &:dir(rtl) { font-family: var(--f-ar); }
+  }
+  h4 { font-weight: 600; font-size: 1em; margin-block-start: 1.6em; }
+  h2 + *, h3 + *, h4 + * { margin-block-start: .7em; }
+
+  .h-anchor {
+    margin-inline-start: .35em;
+    font-family: var(--f-mono);
+    font-size: .6em;
+    color: var(--muted);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity .2s;
+    vertical-align: middle;
+  }
+  h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus { opacity: 1; }
+
+  a { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  a:hover { text-decoration-color: currentColor; }
+
+  strong { font-weight: 600; color: var(--fg); }
+
+  ul, ol { padding-inline-start: 1.4em; }
+  li + li { margin-block-start: .35em; }
+  li > ul, li > ol { margin-block-start: .35em; }
+  li::marker { color: var(--muted); }
+  ol li::marker { font-family: var(--f-mono); font-size: .85em; }
+
+  // Inline code: a small ink tag. dir="ltr" (added at build) isolates it.
+  :not(pre) > code {
+    font-size: .86em;
+    padding: .08em .38em;
+    background: var(--bg-3);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    white-space: break-spaces;
+    word-break: break-word;
+    unicode-bidi: isolate;
+  }
+  // Inside author-directed regions code is NOT isolated (see the plugin)
+  [dir] :not(pre) > code:not([dir]) { unicode-bidi: normal; }
+
+  // Images: screenshots sit on a paper mount, click to enlarge
+  img {
+    margin-inline: auto;
+    border: 1px solid var(--line-2);
+    background: var(--paper);
+    cursor: zoom-in;
+    height: auto;
+  }
+  p:has(> img:only-child) { text-align: center; }
+
+  hr + h2 { margin-block-start: 0; border-top: 0; padding-block-start: 0; }
+  hr {
+    height: auto;
+    background: none;
+    border: 0;
+    text-align: center;
+    margin-block: 2.4em;
+    &::before { content: "✕ ✕ ✕"; letter-spacing: 1.2em; color: var(--line-2); font-size: .7em; }
+  }
+
+  blockquote {
+    margin-inline: 0;
+    padding: .9em 1.2em;
+    border-inline-start: 3px solid var(--fg);
+    background: var(--bg-2);
+    color: var(--fg-2);
+    > * + * { margin-block-start: .7em; }
+  }
+  // Chirpy-style callouts: {: .prompt-info } etc.
+  blockquote[class*="prompt-"] {
+    position: relative;
+    padding-inline-start: 3.1em;
+    border-inline-start-width: 4px;
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 1em;
+      top: 1.05em;
+      width: 1.2em;
+      height: 1.2em;
+      background: currentColor;
+      -webkit-mask: var(--icon) center / contain no-repeat;
+      mask: var(--icon) center / contain no-repeat;
+      color: var(--c);
+    }
+    border-inline-start-color: var(--c);
+    background: color-mix(in srgb, var(--c) 7%, var(--bg-2));
+  }
+  .prompt-info { --c: var(--fg); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z'/%3E%3C/svg%3E"); }
+  .prompt-tip { --c: var(--accent); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 21h6v-1H9v1Zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z'/%3E%3C/svg%3E"); }
+  .prompt-warning { --c: var(--fg); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z'/%3E%3C/svg%3E"); }
+  .prompt-danger { --c: var(--fg); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm5 13.6L15.6 17 12 13.4 8.4 17 7 15.6 10.6 12 7 8.4 8.4 7 12 10.6 15.6 7 17 8.4 13.4 12 17 15.6Z'/%3E%3C/svg%3E"); }
+
+  // Tables: ruled ledger, scrolls on small screens
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line-2);
+    &:focus-visible { outline-offset: 2px; }
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .92em;
+    line-height: 1.5;
+  }
+  th, td { padding: .6em .9em; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th {
+    font-family: var(--f-mono);
+    font-size: .78em;
+    font-weight: 500;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--bg-2);
+    border-bottom: 1.5px solid var(--fg);
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: var(--bg-2); }
+
+  // Footnotes
+  .footnotes { font-size: .9em; color: var(--fg-2); border-top: 1px solid var(--line); padding-top: 1em; }
+
+  mark { background: var(--mark); color: inherit; }
+}
+
+// ───────────────────────────── Code blocks
+
+.code-block {
+  margin-inline: 0;
+  border: 1.5px solid var(--line-2);
+  background: var(--code-bg);
+  border-radius: var(--radius);
+  position: relative;
+  direction: ltr;
+  text-align: left;
+  max-width: 100%;
+  .prose & { margin-block: 1.4em; }
+  .highlighter-rouge, .highlight { margin: 0; background: transparent; }
+  pre {
+    margin: 0;
+    padding: 1rem 1.15rem 1.1rem;
+    overflow-x: auto;
+    font-size: .86rem;
+    line-height: 1.65;
+    tab-size: 2;
+    white-space: pre;
+    scrollbar-width: thin;
+    &:focus-visible { outline-offset: -3px; }
+  }
+  code { font-size: inherit; background: none; border: 0; padding: 0; }
+}
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: .3rem .4rem .3rem .9rem;
+  background: var(--code-head);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-height: 2rem;
+  .code-lang::before {
+    content: "";
+    display: inline-block;
+    width: .5rem;
+    height: .5rem;
+    margin-inline-end: .5rem;
+    background: var(--muted);
+    vertical-align: .05em;
+  }
+}
+.code-terminal .code-lang::before { background: var(--accent); content: ""; border-radius: 0; }
+.code-terminal pre { position: relative; }
+.code-http-request .code-lang::before { background: var(--fg); }
+.code-http-response .code-lang::before { background: var(--fg); }
+.code-payload .code-lang::before { background: var(--fg); border-radius: 50%; }
+.code-url .code-lang::before { background: var(--muted); border-radius: 50%; }
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .2rem .5rem;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  svg { width: .85rem; height: .85rem; }
+  &:hover { color: var(--fg); border-color: var(--line-2); }
+  &.done { color: var(--accent); }
+}
+
+// Headings align with the article's base direction even when their own text
+// is LTR (English headings in Arabic articles). Kept physical on purpose.
+[dir="rtl"] > .prose > :is(h2, h3, h4) { text-align: right; }
+article[dir="rtl"] {
+  .post-head h1, .post-head .dek, .prose > h2, .prose > h3, .prose > h4 { text-align: right; }
+}
+article[dir="ltr"] {
+  .post-head h1, .post-head .dek, .prose > h2, .prose > h3, .prose > h4 { text-align: left; }
+}

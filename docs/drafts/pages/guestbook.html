@@ -1,0 +1,33 @@
+---
+title: Guestbook
+permalink: /guestbook/
+eyebrow: "/guestbook · sign in ink"
+lede: You made it to the back of the hideout. Leave a note — a hello, a question, a payload that made you smile.
+description: Sign the 0xGh4zy guestbook.
+---
+<div class="split">
+  <div class="guestbook-frame">
+    {%- if site.giscus.repo_id and site.giscus.category_id %}
+    <div class="giscus-mount" data-giscus
+      data-repo="{{ site.giscus.repo }}" data-repo-id="{{ site.giscus.repo_id }}"
+      data-category="{{ site.giscus.category }}" data-category-id="{{ site.giscus.category_id }}">
+      <noscript><p class="empty">The guestbook needs JavaScript (it runs on GitHub Discussions via giscus).</p></noscript>
+    </div>
+    {%- else %}
+    <div class="gb-fallback">
+      <p>The guestbook lives on GitHub. Open a short issue titled “Guestbook” and it will be read — by a human.</p>
+      <p><a class="btn solid" href="https://github.com/{{ site.github.repo }}/issues/new?title=Guestbook%3A%20&amp;body=Hello%20from%20" rel="noopener"><svg aria-hidden="true"><use href="#i-pen"/></svg>{% include t.html k="home.guestbook" %}</a></p>
+      <p class="muted">Prefer chat? I'm <button class="chip" type="button" data-copy="0xgh4zy">discord · 0xgh4zy</button></p>
+    </div>
+    {%- endif %}
+  </div>
+  <aside class="aside-box gb-rules">
+    <h3>House rules</h3>
+    <ul class="" lang="en">
+      <li>Signing needs a GitHub account — that is the spam filter.</li>
+      <li>Messages are rendered by GitHub, never injected into this page's HTML.</li>
+      <li>Don't post secrets, live vulnerabilities or anyone's personal data.</li>
+      <li>Be kind. Spam and abuse get deleted.</li>
+    </ul>
+  </aside>
+</div>

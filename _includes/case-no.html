@@ -1,0 +1,2 @@
+{%- comment -%} Chronological number of a post (oldest = 01). {%- endcomment -%}
+{%- assign _total = site.posts | size -%}{%- for p in site.posts -%}{%- if p.url == include.url -%}{%- assign _n = _total | minus: forloop.index0 -%}{%- endif -%}{%- endfor -%}{%- if _n < 10 -%}0{%- endif -%}{{ _n }}
