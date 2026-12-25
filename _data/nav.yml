@@ -1,4 +1,0 @@
-# Main navigation — the whole site is two rooms.
-primary:
-  - { key: home, url: / }
-  - { key: about, url: /about/ }

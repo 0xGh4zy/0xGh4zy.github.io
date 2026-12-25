@@ -1,0 +1,19 @@
+{
+  "name": "0xgh4zy-blog",
+  "private": true,
+  "description": "The Researcher's Hideout — 0xGh4zy's blog. A small, dependency-light static site build.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node dev.js"
+  },
+  "dependencies": {
+    "js-yaml": "^5.6.1",
+    "markdown-it": "^15.2.1",
+    "parse5": "^8.1.1",
+    "sass": "^2.3.0"
+  }
+}

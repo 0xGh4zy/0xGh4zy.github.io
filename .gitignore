@@ -1,19 +1,8 @@
-# Bundler cache
-.bundle
-vendor
-Gemfile.lock
+# Build output (npm run build / npm run dev)
+dist
 
-# Jekyll cache
-.jekyll-cache
-.jekyll-metadata
-_site
-
-# RubyGems
-*.gem
-
-# NPM dependencies
+# Dependencies
 node_modules
-package-lock.json
 
 # IDE configurations
 .idea
@@ -22,6 +11,7 @@ package-lock.json
 !.vscode/extensions.json
 !.vscode/tasks.json
 
-# Misc
-_sass/vendors
-assets/js/dist
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.tmp
